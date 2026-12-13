@@ -1,0 +1,17 @@
+import Base from '../../layouts/Base.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import { games, catName } from '../../lib/games';
+export function getStaticPaths() { return games.map(g => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props;
+const related = games.filter(x => x.category === g.category && x.slug !== g.slug);
+---
+<Base title={g.title} description={g.short}>
+<h1>{g.title}</h1>
+<p><a href={`/category/${g.category}`}>{catName(g.category)}</a> {g.tags.map(t => <span class="chip">{t}</span>)}</p>
+<div class="player" role="region" aria-label="Game player">
+  <p>Demo placeholder. The game loads here in an isolated, sandboxed frame once uploads are built (Phase 3–4).</p>
+</div>
+<h2>About this game</h2><p>{g.description}</p>
+<h2>How to play</h2><p>{g.instructions}</p>
+{related.length > 0 && <><h2>Related games</h2><GameGrid items={related} /></>}
+</Base>
