@@ -1,0 +1,14 @@
+---
+import { catName, type Game } from '../lib/games';
+const { items, empty = 'No games yet.' } = Astro.props as { items: Game[]; empty?: string };
+---
+{items.length === 0 ? <p class="empty">{empty}</p> : (
+<ul class="grid" id="grid">
+  {items.map(g => (
+    <li data-q={(g.title + ' ' + g.tags.join(' ')).toLowerCase()} data-cat={g.category}>
+      <a class="card" href={`/games/${g.slug}`}>
+        <div class="thumb" style={`background:linear-gradient(135deg,hsl(${g.hue} 70% 25%),hsl(${g.hue + 40} 80% 12%))`} aria-hidden="true">{g.title[0]}</div>
+        <div class="t"><strong>{g.title}</strong><br /><small>{catName(g.category)}</small> {g.demo && <span class="demo">demo</span>}</div>
+      </a>
+    </li>))}
+</ul>)}

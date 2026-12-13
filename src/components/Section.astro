@@ -1,0 +1,5 @@
+---
+import GameGrid from './GameGrid.astro';
+const { title, href, items, empty } = Astro.props;
+---
+<h2>{href ? <a href={href}>{title}</a> : title}</h2><GameGrid items={items} empty={empty} />
