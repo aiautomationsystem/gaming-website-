@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+const { title, description = SITE.description } = Astro.props;
+const full = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const links = [['/', 'Home'], ['/games', 'All Games'], ['/categories', 'Categories'], ['/games#search', 'Search']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{full}</title><meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0a18" />
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="/">{SITE.name}</a>
+  <nav aria-label="Main">
+    <input type="checkbox" id="menu" aria-label="Toggle menu" /><label for="menu" class="burger" aria-hidden="true">Menu</label>
+    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+  </nav>
+</div></header>
+<main class="wrap" id="main"><slot /></main>
+<footer><div class="wrap">
+  <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a>
+  <p>© {SITE.name}. Demo data is shown until the database is connected.</p>
+</div></footer>
+</body></html>
