@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameGrid from '../../components/GameGrid.astro';
+import { games, categories } from '../../lib/games';
+export function getStaticPaths() { return categories.map(c => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+---
+<Base title={`${c.name} Games`} description={c.description}><h1>{c.name} Games</h1><p>{c.description}</p>
+<GameGrid items={games.filter(g => g.category === c.slug)} empty="No games in this category yet." /></Base>
